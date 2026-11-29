@@ -162,7 +162,12 @@ footer {
     Select a file to check its basic security information.
   </p>
 
-  <input type="file" id="fileInput" multiple>
+  <input
+  type="file"
+  id="fileInput"
+  multiple
+  accept="*/*"
+>
   <button id="scanBtn" onclick="scanFile()">
     SCAN SELECTED FILE
   </button>
