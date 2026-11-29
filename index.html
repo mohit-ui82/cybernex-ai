@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>CYBERNEX AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080d19;
+  color: #eaf2ff;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #35aaff;
+}
+
+.status {
+  color: #35e69a;
+  font-size: 12px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#102b50,#11182b);
+  padding: 25px;
+  border: 1px solid #244a75;
+  border-radius: 18px;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #a9bad2;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.shield {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.card {
+  background: #111a2b;
+  border: 1px solid #253650;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+button {
+  background: #1689e8;
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 12px;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+input[type=file] {
+  width: 100%;
+  margin-top: 12px;
+  color: #bdcde2;
+}
+
+.result {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #091322;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.feature {
+  background: #111a2b;
+  border: 1px solid #253650;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.feature span {
+  font-size: 23px;
+  display: block;
+  margin-bottom: 9px;
+}
+
+footer {
+  text-align: center;
+  color: #8292a9;
+  font-size: 12px;
+  margin-top: 30px;
+  line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CYBERNEX AI</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<section class="hero">
+  <div class="shield">🛡️</div>
+  <h1>Next Generation Security</h1>
+  <p>
+    Universal USB Security Dashboard<br>
+    Android • Windows PC • Laptop
+  </p>
+</section>
+
+<section class="card">
+  <h2>🔍 File Security Scanner</h2>
+  <p style="color:#9aacc4;font-size:13px">
+    Select a file to check its basic security information.
+  </p>
+
+  <input type="file" id="fileInput">
+
+  <button id="scanBtn" onclick="scanFile()">
+    SCAN SELECTED FILE
+  </button>
+
+  <div class="result" id="result">
+    Waiting for file selection...
+  </div>
+</section>
+
+<section class="card">
+  <h2>🖥️ Platform Support</h2>
+  <div class="features">
+    <div class="feature">
+      <span>📱</span>
+      Android
+      <p>OTG Support Planned</p>
+    </div>
+    <div class="feature">
+      <span>💻</span>
+      Windows PC
+      <p>Scanner Planned</p>
+    </div>
+    <div class="feature">
+      <span>🖥️</span>
+      Laptop
+      <p>Scanner Planned</p>
+    </div>
+    <div class="feature">
+      <span>💾</span>
+      USB System
+      <p>Portable Support Planned</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>⚙️ Security Status</h2>
+  <p style="color:#9aacc4;font-size:13px;line-height:2">
+    Dashboard: Active<br>
+    File Scanner: Basic Demo<br>
+    Virus Database: Not Connected<br>
+    AI Engine: Not Connected<br>
+    USB Integration: Not Connected
+  </p>
+</section>
+
+<footer>
+  CYBERNEX AI © 2026<br>
+  One USB. Three Platforms. Smarter Security.<br>
+  Prototype Version 1.0
+</footer>
+
+<script>
+async function scanFile() {
+  const input = document.getElementById("fileInput");
+  const result = document.getElementById("result");
+  const button = document.getElementById("scanBtn");
+
+  const file = input.files[0];
+
+  if (!file) {
+    result.textContent = "Please select a file first.";
+    return;
+  }
+
+  button.disabled = true;
+  result.textContent = "Analyzing file information...";
+
+  try {
+    const hashBuffer = await crypto.subtle.digest(
+      "SHA-256",
+      await file.arrayBuffer()
+    );
+
+    const hash = Array.from(new Uint8Array(hashBuffer))
+      .map(b => b.toString(16).padStart(2, "0"))
+      .join("");
+
+    const riskyExtensions = [
+      ".exe", ".bat", ".cmd", ".scr",
+      ".ps1", ".vbs", ".js", ".msi"
+    ];
+
+    const extension = file.name.includes(".")
+      ? "." + file.name.split(".").pop().toLowerCase()
+      : "No extension";
+
+    const warning = riskyExtensions.includes(extension);
+
+    result.innerHTML = `
+      <b>FILE ANALYSIS COMPLETE</b><br><br>
+      Name: ${escapeHTML(file.name)}<br>
+      Size: ${(file.size / 1024).toFixed(2)} KB<br>
+      Type: ${escapeHTML(file.type || "Unknown")}<br>
+      Extension: ${escapeHTML(extension)}<br>
+      SHA-256: <br>${hash}<br><br>
+      Basic Extension Check:
+      <b style="color:${warning ? '#ffbd55' : '#35e69a'}">
+        ${warning ? "CAUTION - Review this file" : "No listed risky extension"}
+      </b><br><br>
+      <small>This is a basic analysis, not a malware verdict.
+      No antivirus database or threat signature scan is connected.</small>
+    `;
+  } catch (error) {
+    result.textContent = "Analysis unavailable in this browser.";
+  }
+
+  button.disabled = false;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+</script>
+
+</body>
+</html>
