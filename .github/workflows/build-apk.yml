@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'CYBERNEX_AI_V7_Android_Project.zip'
+    - 'CYBERNEX_AI_V7_1_Animated_Logo_Manual_Platform_Project.zip'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -27,9 +27,10 @@ jobs:
 
       - name: Extract Android project
         run: |
-          mkdir -p extracted
-          unzip -q CYBERNEX_AI_V7_Android_Project.zip -d extracted
-          find extracted -maxdepth 4 -type f | head -100
+          mkdir -p extr
+          acted
+          
+          fiunzip -q CYBERNEX_AI_V7_1_Animated_Logo_Manual_Platform_Project.zip -d extractednd extracted -maxdepth 4 -type f | head -100
 
       - name: Locate Gradle project
         id: project
