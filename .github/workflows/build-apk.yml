@@ -24,13 +24,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Extract Android project
+       - name: Extract Android project
         run: |
-          mkdir -p extr
-          acted
-          
-          fiunzip -q CYBERNEX_AI_V7_1_Animated_Logo_Manual_Platform_Project.zip -d extractednd extracted -maxdepth 4 -type f | head -100
-
+          mkdir -p extracted
+          unzip -q CYBERNEX_AI_V7_1_Animated_Logo_Manual_Platform_Project.zip -d extracted
       - name: Locate Gradle project
         id: project
         run: |
